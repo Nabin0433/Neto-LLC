@@ -80,4 +80,4 @@ The site is built and reviewable locally. **It has not been published or connect
 
 ## SSH / PM2 CI/CD
 
-The GitHub Actions workflow in `.github/workflows/deploy.yml` validates and tests changes, then deploys master to `~/netollc.com` over SSH. See [deployment setup](docs/DEPLOYMENT.md) for GitHub secrets, server-only environment variables, PM2, Nginx, health checks and rollback. The PM2 app is `netollc-web`, listening on `127.0.0.1:3000` by default.
+The GitHub Actions workflow in `.github/workflows/deploy.yml` validates and tests changes, then deploys master to `~/netollc.com` over SSH. See [deployment setup](docs/DEPLOYMENT.md) for GitHub secrets, server-only environment variables, PM2, Nginx, health checks and rollback. The PM2 app is `netollc-web`, listening on `127.0.0.1:3745` by default.

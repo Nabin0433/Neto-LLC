@@ -13,7 +13,7 @@ Add these under Settings → Secrets and variables → Actions:
 | Secret | `SSH_PRIVATE_KEY` | Private key authorized for that user |
 | Secret | `SSH_KNOWN_HOSTS` | Verified SSH host public key line(s) |
 | Secret, optional | `SSH_PORT` | Default `22` |
-| Variable, optional | `DEPLOY_PORT` | Default `3000`; must match Nginx upstream |
+| Variable, optional | `DEPLOY_PORT` | Default `3745`; must match Nginx upstream |
 
 Obtain the host public key through a trusted server console or compare its fingerprint through an independent trusted channel. Store the corresponding `known_hosts` line in `SSH_KNOWN_HOSTS`. For a nonstandard port the host field is `[hostname]:port`. Do not disable host-key verification. No Resend/Redis secrets belong in the workflow.
 
@@ -53,11 +53,11 @@ The server directory is:
   current -> releases/...    # active website
 ```
 
-The SSH steps upload an explicit source/config allowlist. Each release installs dev dependencies to compile TypeScript/Tailwind, builds, then prunes dev dependencies. PM2 process **netollc-web** runs Next on **127.0.0.1:3000**. The prior app stays running during installation/build. Activation restarts a single fork process; brief downtime is possible. Failed build leaves the active release untouched; failed activation/HTTP health check switches back to the previous release. A failed first release has nothing to roll back to. This is not a blue/green or zero-downtime system.
+The SSH steps upload an explicit source/config allowlist. Each release installs dev dependencies to compile TypeScript/Tailwind, builds, then prunes dev dependencies. PM2 process **netollc-web** runs Next on **127.0.0.1:3745**. The prior app stays running during installation/build. Activation restarts a single fork process; brief downtime is possible. Failed build leaves the active release untouched; failed activation/HTTP health check switches back to the previous release. A failed first release has nothing to roll back to. This is not a blue/green or zero-downtime system.
 
 ## Nginx, HTTPS and trusted client IPs
 
-Adapt `deploy/nginx.conf.example` to your existing server configuration, then test/reload Nginx and configure TLS using your normal server process. The example is an HTTP starting point, not a finished TLS configuration. Redirect www to your chosen canonical origin and redirect HTTP to HTTPS once certificates are installed. Keep port 3000 private.
+Adapt `deploy/nginx.conf.example` to your existing server configuration, then test/reload Nginx and configure TLS using your normal server process. The example is an HTTP starting point, not a finished TLS configuration. Redirect www to your chosen canonical origin and redirect HTTP to HTTPS once certificates are installed. Keep port 3745 private.
 
 The example overwrites `X-Forwarded-For` and clears spoofed `X-Vercel-Forwarded-For`. This matters because the contact handler uses these headers for rate limiting. If behind Cloudflare or another proxy, configure trusted real-IP handling in Nginx before using `$remote_addr` as the client identifier.
 
@@ -65,7 +65,7 @@ The example overwrites `X-Forwarded-For` and clears spoofed `X-Vercel-Forwarded-
 
 ```sh
 pm2 logs netollc-web --lines 50
-curl -f http://127.0.0.1:3000/
+curl -f http://127.0.0.1:3745/
 ```
 
 Also verify the public HTTPS domain, images, contact delivery and rate limiting. The deployment health check checks HTTP availability only; it does not send emails or certify DNS/TLS. Release directories are retained for rollback and should be pruned deliberately after verification to avoid disk exhaustion. Old clients may need a reload after switching builds.
@@ -75,7 +75,7 @@ To roll back manually, select a real existing release and atomically replace the
 ```sh
 ln -s "$HOME/netollc.com/releases/RELEASE_TO_RESTORE" "$HOME/netollc.com/current.manual"
 mv -Tf "$HOME/netollc.com/current.manual" "$HOME/netollc.com/current"
-NETO_APP_DIR="$HOME/netollc.com/current" NETO_DEPLOY_PORT=3000 \
+NETO_APP_DIR="$HOME/netollc.com/current" NETO_DEPLOY_PORT=3745 \
   pm2 startOrReload "$HOME/netollc.com/current/ecosystem.config.cjs" --update-env
 pm2 save
 ```

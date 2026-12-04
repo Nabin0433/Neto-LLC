@@ -15,7 +15,7 @@ module.exports = {
       time: true,
       env: {
         NODE_ENV: "production",
-        PORT: process.env.NETO_DEPLOY_PORT || "3000",
+        PORT: process.env.NETO_DEPLOY_PORT || "3745",
       },
     },
   ],

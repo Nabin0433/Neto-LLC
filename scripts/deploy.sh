@@ -4,7 +4,7 @@ set -euo pipefail
 umask 077
 
 revision="${1:?Expected commit SHA}"
-app_port="${2:-3000}"
+app_port="${2:-3745}"
 [[ "$revision" =~ ^[a-f0-9]{40}$ ]] || { echo 'Invalid revision'; exit 1; }
 [[ "$app_port" =~ ^[0-9]+$ ]] && (( app_port > 0 && app_port <= 65535 )) || { echo 'Invalid application port'; exit 1; }
 

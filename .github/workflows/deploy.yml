@@ -80,7 +80,7 @@ jobs:
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_USERNAME: ${{ secrets.SSH_USERNAME }}
           SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
-          DEPLOY_PORT: ${{ vars.DEPLOY_PORT || '3000' }}
+          DEPLOY_PORT: ${{ vars.DEPLOY_PORT || '3745' }}
         run: |
           set -euo pipefail
           test -n "$SSH_HOST" && test -n "$SSH_USERNAME"
