@@ -1,0 +1,20 @@
+# Install inside the server's Nginx configuration after adjusting domain/port.
+# Configure TLS separately (for example with your existing Certbot setup).
+server {
+    listen 80;
+    server_name netollc.com www.netollc.com;
+    client_max_body_size 32k;
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        # Overwrite client-supplied headers; the application trusts this proxy.
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Vercel-Forwarded-For "";
+        proxy_buffering off;
+        proxy_read_timeout 60s;
+    }
+}

@@ -1,0 +1,258 @@
+"use client";
+import { useState, useRef } from "react";
+import {
+  ArrowUpRight,
+  LoaderCircle,
+  CheckCircle2,
+  AlertCircle,
+} from "lucide-react";
+export function Contact() {
+  const [status, setStatus] = useState<
+    "idle" | "loading" | "success" | "error"
+  >("idle");
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [notice, setNotice] = useState("");
+  const started = useRef(0);
+  const form = useRef<HTMLFormElement>(null);
+  async function submit(e: React.SubmitEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (status === "loading") return;
+    const data = Object.fromEntries(new FormData(e.currentTarget));
+    const { contactSchema } = await import("@/lib/validation");
+    const parsed = contactSchema.safeParse({
+      ...data,
+      startedAt: started.current || Date.now() - 5000,
+    });
+    if (!parsed.success) {
+      const next: Record<string, string> = {};
+      parsed.error.issues.forEach((i) => {
+        next[String(i.path[0])] = i.message;
+      });
+      setErrors(next);
+      form.current
+        ?.querySelector<HTMLElement>(
+          `[name="${String(parsed.error.issues[0].path[0])}"]`,
+        )
+        ?.focus();
+      return;
+    }
+    setErrors({});
+    setStatus("loading");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(parsed.data),
+      });
+      const result = await response.json();
+      if (!response.ok)
+        throw new Error(
+          result.error || "Your message could not be sent. Please try again.",
+        );
+      setStatus("success");
+      setNotice(
+        "Your message has been delivered. Thank you for starting a conversation.",
+      );
+      form.current?.reset();
+      started.current = Date.now();
+    } catch (error) {
+      setStatus("error");
+      setNotice(
+        error instanceof Error
+          ? error.message
+          : "Connection interrupted. Please try again.",
+      );
+    }
+  }
+  const field = (
+    name: string,
+    label: string,
+    required = true,
+    type = "text",
+  ) => (
+    <div className="form-field">
+      <label htmlFor={`contact-${name}`}>
+        {label}
+        {!required && <span> (optional)</span>}
+      </label>
+      <input
+        id={`contact-${name}`}
+        name={name}
+        type={type}
+        required={required}
+        autoComplete={
+          name === "name"
+            ? "name"
+            : name === "organization"
+              ? "organization"
+              : name === "phone"
+                ? "tel"
+                : "email"
+        }
+        maxLength={name === "email" ? 254 : name === "phone" ? 30 : 160}
+        aria-invalid={!!errors[name]}
+        aria-describedby={errors[name] ? `${name}-error` : undefined}
+        placeholder={
+          name === "name"
+            ? "Your full name"
+            : name === "email"
+              ? "you@company.com"
+              : name === "organization"
+                ? "Company or organization"
+                : "+977"
+        }
+      />
+      {errors[name] && (
+        <span id={`${name}-error`} className="field-error">
+          {errors[name]}
+        </span>
+      )}
+    </div>
+  );
+  return (
+    <section id="contact" className="section contact-section">
+      <div className="container contact-grid">
+        <div className="contact-copy" data-reveal>
+          <p className="eyebrow">07 / START A CONVERSATION</p>
+          <h2>
+            Let&apos;s Build
+            <br />
+            What&apos;s Next.
+            <br />
+            <span className="muted-heading">Together.</span>
+          </h2>
+          <p>
+            Have an idea, a challenge, or a new possibility?
+            <br />
+            We&apos;d love to hear where you want to go.
+          </p>
+          <div className="contact-orbit" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+            <i />
+          </div>
+          <p className="eyebrow contact-note">
+            GREAT THINGS START WITH A CONNECTION.
+          </p>
+        </div>
+        <form
+          ref={form}
+          method="post"
+          action="/api/contact"
+          onSubmit={submit}
+          onFocus={() => {
+            if (!started.current) started.current = Date.now();
+          }}
+          noValidate
+          className="contact-form"
+        >
+          <noscript>
+            <p className="form-note">
+              Please enable JavaScript to use this form, or reach the relevant
+              team through the venture links in the footer.
+            </p>
+          </noscript>
+          <div className="form-row">
+            {field("name", "Name")}
+            {field("email", "Email", true, "email")}
+          </div>
+          <div className="form-row">
+            {field("organization", "Organization")}
+            {field("phone", "Phone", false, "tel")}
+          </div>
+          <div className="form-field">
+            <label htmlFor="contact-interest">I&apos;m interested in</label>
+            <select
+              id="contact-interest"
+              name="interest"
+              defaultValue=""
+              required
+              aria-invalid={!!errors.interest}
+              aria-describedby={errors.interest ? "interest-error" : undefined}
+            >
+              <option value="" disabled>
+                Select a world
+              </option>
+              <option value="technology">Technology</option>
+              <option value="digital marketing">Digital marketing</option>
+              <option value="app">Neto Group App</option>
+              <option value="partnership">Partnership</option>
+              <option value="general">General inquiry</option>
+            </select>
+            {errors.interest && (
+              <span className="field-error" id="interest-error">
+                {errors.interest}
+              </span>
+            )}
+          </div>
+          <div className="form-field">
+            <label htmlFor="contact-message">Tell us about your idea</label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows={4}
+              required
+              minLength={20}
+              maxLength={5000}
+              placeholder="What would you like to make possible?"
+              aria-invalid={!!errors.message}
+              aria-describedby={errors.message ? "message-error" : undefined}
+            />
+            {errors.message && (
+              <span className="field-error" id="message-error">
+                {errors.message}
+              </span>
+            )}
+          </div>
+          <div className="honeypot" aria-hidden="true">
+            <label htmlFor="contact-website">Leave this empty</label>
+            <input
+              name="website"
+              id="contact-website"
+              tabIndex={-1}
+              autoComplete="off"
+            />
+          </div>
+          <p className="form-note">
+            We use the details you share to respond to your inquiry. Please
+            don&apos;t include passwords, financial details or sensitive
+            documents.
+          </p>
+          <button
+            className="button button-primary submit-button"
+            type="submit"
+            disabled={status === "loading"}
+          >
+            {status === "loading" ? (
+              <>
+                Sending your message <LoaderCircle className="spin" size={17} />
+              </>
+            ) : (
+              <>
+                Start a Conversation <ArrowUpRight size={17} />
+              </>
+            )}
+          </button>
+          <div
+            role="status"
+            aria-live="polite"
+            className={`form-status ${status}`}
+            aria-atomic="true"
+          >
+            {(status === "success" || status === "error") && (
+              <>
+                {status === "success" ? (
+                  <CheckCircle2 size={19} />
+                ) : (
+                  <AlertCircle size={19} />
+                )}
+                <p>{notice}</p>
+              </>
+            )}
+          </div>
+        </form>
+      </div>
+    </section>
+  );
+}
