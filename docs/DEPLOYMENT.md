@@ -17,22 +17,21 @@ Add these in Settings → Secrets and variables → Actions:
 
 ## One-time server setup
 
+The workflow now clones the repository into `~/netollc.com` if absent, installs PM2 if missing. Node.js 22, npm and Git must already be available. For private repositories, configure server GitHub read access first. Existing nonempty directories without a Git checkout must be migrated manually.
+
 Use the same account as `SSH_USERNAME`. Install Node.js 22, Git and PM2, then:
 
 ```sh
 git clone --branch master https://github.com/Nabin0433/Neto-LLC.git "$HOME/netollc.com"
 cd "$HOME/netollc.com"
-cp .env.example .env.production
-chmod 600 .env.production
-nano .env.production
 npm install -g pm2
 ```
 
-The destination must be a Git checkout. If it already contains the older `current/releases/shared` deployment layout, clone into a new directory first and switch directories during a maintenance window; do not clone over the existing files. Copy the existing `shared/.env.production` into the new checkout's `.env.production` when migrating.
+The destination must be a Git checkout. If it already contains the older `current/releases/shared` deployment layout, clone into a new directory first and switch directories during a maintenance window; do not clone over the existing files. Use the `.env` committed to the repository; deployment pulls it with the application code.
 
 For a private repository, configure the server's own read access to GitHub. The Actions SSH key only grants access to the server. Keep the checkout on `master` without local source changes so `git pull --ff-only` can succeed.
 
-Set `SITE_URL=https://netollc.com` and the required delivery settings in `.env.production`. This file stays on the server. If using nvm, install Node 22 and PM2 under that Node version before the first deployment.
+Set `SITE_URL=https://netollc.com` and the required delivery settings in the repository `.env`. Environment files are allowed in Git as requested and are pulled onto the server. Anyone with repository access can read committed values. The workflow does not create environment files. An existing `.env.production` takes precedence over `.env` for matching keys. If using nvm, install Node 22 and PM2 under that Node version before the first deployment.
 
 Push the workflow to `master` or run it manually. PM2 uses `ecosystem.config.cjs`: process `netollc-web`, listening on `127.0.0.1:3745`. Keep the Nginx upstream on port 3745.
 
@@ -93,4 +92,4 @@ curl -I https://netollc.com
 curl -I https://www.netollc.com
 ```
 
-Snap schedules renewal automatically. If using another existing Certbot installation, retain and check its renewal timer/cron setup. Keep port 80 reachable for nginx-plugin renewal. Set `SITE_URL=https://netollc.com` in ~/netollc.com/.env.production and restart the PM2 application after changing that file. These commands/configs have not been executed or validated against your actual Nginx installation/certificates from this workspace.
+Snap schedules renewal automatically. If using another existing Certbot installation, retain and check its renewal timer/cron setup. Keep port 80 reachable for nginx-plugin renewal. Set `SITE_URL=https://netollc.com` in ~/netollc.com/.env and restart the PM2 application after changing that file. These commands/configs have not been executed or validated against your actual Nginx installation/certificates from this workspace.
