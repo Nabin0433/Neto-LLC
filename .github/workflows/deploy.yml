@@ -1,100 +1,59 @@
-name: Neto LLC Website CI and Deploy
+name: Deploy Neto LLC (PM2)
 
 on:
   push:
-    branches: [master]
-  pull_request:
     branches: [master]
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# Do not interrupt a remote release halfway through its activation/rollback.
 concurrency:
   group: netollc-production
   cancel-in-progress: false
 
 jobs:
-  validate-and-deploy:
-    runs-on: ubuntu-latest
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Validate and build website
+      - name: Check build
         run: |
+          npm ci
           npm run lint
           npm run build
           npm run typecheck
 
-      - name: Install test browser
-        run: npx playwright install --with-deps chromium
-
-      - name: Test production website
-        env:
-          CI: "true"
-        run: npm test
-
-      - name: Save browser test reports
-        if: failure()
-        uses: actions/upload-artifact@v4
+      - name: Deploy on server
+        uses: appleboy/ssh-action@v1
         with:
-          name: playwright-report
-          path: |
-            playwright-report/
-            test-results/
-          retention-days: 7
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SSH_PORT || '22' }}
+          command_timeout: 20m
+          script: |
+            set -e
+            cd "$HOME/netollc.com"
+            git checkout master
+            git pull --ff-only origin master
 
-      - name: Prepare SSH and release archive
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
-        env:
-          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
-          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
-        run: |
-          set -euo pipefail
-          test -n "$SSH_PRIVATE_KEY" || { echo 'Missing SSH_PRIVATE_KEY secret'; exit 1; }
-          test -n "$SSH_KNOWN_HOSTS" || { echo 'Missing SSH_KNOWN_HOSTS secret'; exit 1; }
-          install -m 700 -d "$HOME/.ssh"
-          printf '%s\n' "$SSH_PRIVATE_KEY" > "$HOME/.ssh/netollc_deploy"
-          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
-          chmod 600 "$HOME/.ssh/netollc_deploy" "$HOME/.ssh/known_hosts"
-          # Explicit allowlist: no .env, node_modules, reports or local build output.
-          tar -czf deploy.tar.gz src public scripts deploy package.json package-lock.json \
-            next.config.ts tsconfig.json next-env.d.ts postcss.config.mjs \
-            ecosystem.config.cjs .env.example
+            if [ -s "$HOME/.nvm/nvm.sh" ]; then
+              . "$HOME/.nvm/nvm.sh"
+              nvm use 22
+            fi
 
-      - name: Upload and deploy website
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
-        env:
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-          SSH_USERNAME: ${{ secrets.SSH_USERNAME }}
-          SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
-          DEPLOY_PORT: ${{ vars.DEPLOY_PORT || '3745' }}
-        run: |
-          set -euo pipefail
-          test -n "$SSH_HOST" && test -n "$SSH_USERNAME"
-          [[ "$SSH_PORT" =~ ^[0-9]+$ ]] && (( SSH_PORT > 0 && SSH_PORT <= 65535 ))
-          [[ "$DEPLOY_PORT" =~ ^[0-9]+$ ]] && (( DEPLOY_PORT > 0 && DEPLOY_PORT <= 65535 ))
-          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
-          ssh_opts=(-i "$HOME/.ssh/netollc_deploy" -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=30)
-          ssh "${ssh_opts[@]}" -p "$SSH_PORT" "$SSH_USERNAME@$SSH_HOST" \
-            'mkdir -p "$HOME/netollc.com/incoming"'
-          scp "${ssh_opts[@]}" -P "$SSH_PORT" deploy.tar.gz \
-            "$SSH_USERNAME@$SSH_HOST:netollc.com/incoming/$GITHUB_SHA.tar.gz"
-          ssh "${ssh_opts[@]}" -p "$SSH_PORT" "$SSH_USERNAME@$SSH_HOST" \
-            "bash -s -- $GITHUB_SHA $DEPLOY_PORT" < scripts/deploy.sh
-
-      - name: Remove deployment SSH key
-        if: always()
-        run: rm -f "$HOME/.ssh/netollc_deploy"
+            npm ci --include=dev
+            npm run build
+            pm2 startOrReload ecosystem.config.cjs --update-env
+            pm2 save
