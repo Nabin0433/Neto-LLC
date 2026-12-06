@@ -16,7 +16,7 @@ export function AppShowcase() {
   const reduced = useReducedMotion();
   const root = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const [nearby, setNearby] = useState(false);
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -32,27 +32,14 @@ export function AppShowcase() {
       .forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setNearby(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "350px" },
-    );
-    if (root.current) observer.observe(root.current);
-    return () => observer.disconnect();
-  }, []);
   return (
     <section className="section product-section" id="products">
       <div className="container">
         <div className="section-top">
-          <SectionHeading label="03 / OUR DIGITAL PRODUCT">
-            One App.
+          <SectionHeading label="THE NETO GROUP APP">
+            Your next chapter.
             <br />
-            <span className="muted-heading">A World of Opportunities.</span>
+            <span className="muted-heading">In your hands.</span>
           </SectionHeading>
           <a
             className="inline-link"
@@ -63,6 +50,10 @@ export function AppShowcase() {
             Meet Neto Group <ArrowUpRight size={16} />
           </a>
         </div>
+        <p className="product-intro">
+          Study abroad. Plan a trip. Manage your next step. Explore the real
+          Neto Group experience, built around the way you move.
+        </p>
         <div className="product-journey" ref={root}>
           <div
             className="phone-sticky"
@@ -72,7 +63,6 @@ export function AppShowcase() {
               } as React.CSSProperties
             }
           >
-            <div className="phone-orbit" aria-hidden="true" />
             <div
               className="product-stage"
               data-active-product={productFeatures[active].id}
@@ -83,22 +73,25 @@ export function AppShowcase() {
                   initial={{ opacity: 0, y: reduced ? 0 : 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: reduced ? 0 : 0.35 }}
+                  transition={{
+                    duration: reduced ? 0 : 0.5,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                 >
-                  {nearby && (
+                  {
                     <Image
                       src={productFeatures[active].image}
                       alt={productFeatures[active].alt}
                       width={1024}
                       height={896}
-                      sizes="(max-width: 800px) 45vw, 560px"
+                      sizes="(max-width: 800px) 90vw, 620px"
                     />
-                  )}
+                  }
                 </m.div>
               </AnimatePresence>
             </div>
-            <div className="phone-home mobile-phone">
-              {nearby && (
+            <div className="phone-home mobile-phone" aria-hidden="true">
+              {
                 <Image
                   src="/images/products/app-home.webp"
                   alt="Official Neto Group mobile app home screen showing education, travel and test preparation services"
@@ -106,11 +99,11 @@ export function AppShowcase() {
                   height={1024}
                   sizes="(max-width: 700px) 230px, 280px"
                 />
-              )}
+              }
             </div>
             <div className="product-phone-caption">
               <span className="status-dot" />
-              <span>YOUR NEXT STEP. ONE CONNECTION.</span>
+              <span>EDUCATION. TRAVEL. OPPORTUNITY.</span>
             </div>
           </div>
           <div className="product-features">
@@ -131,7 +124,7 @@ export function AppShowcase() {
                   <h3>{f.title}</h3>
                   <p>{f.description}</p>
                   <div className="product-proof">
-                    {nearby && (
+                    {
                       <Image
                         src={f.image}
                         alt={f.alt}
@@ -139,7 +132,7 @@ export function AppShowcase() {
                         height={f.id === "travel" ? 655 : 896}
                         sizes="(max-width: 700px) 90vw, 460px"
                       />
-                    )}
+                    }
                   </div>
                   <a
                     className="inline-link"
@@ -163,7 +156,7 @@ export function AppShowcase() {
           </div>
         </div>
         <div className="product-footnote">
-          <p>A connected platform. A world within reach.</p>
+          <p>Available for Android.</p>
           <a
             className="button button-outline"
             href={productLinks.website}

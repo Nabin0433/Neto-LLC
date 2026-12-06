@@ -2,24 +2,24 @@ import { ArrowUpRight } from "lucide-react";
 export function Vision() {
   return (
     <section className="vision-section" id="vision">
-      <div className="vision-stars" aria-hidden="true" />
       <div className="container vision-content" data-reveal>
-        <p className="eyebrow">06 / THE NEXT FRONTIER</p>
+        <p className="eyebrow">A SHARED DIRECTION</p>
         <h2>
-          The Future Is
+          Built here.
           <br />
-          Still Being <span>Written.</span>
+          <span>Made for a wider world.</span>
         </h2>
-        <p>
-          Meaningful progress happens when technology,
-          <br className="desktop-break" /> creativity and opportunity come
-          together.
-        </p>
-        <a className="inline-link" href="#contact">
-          Be part of what comes next <ArrowUpRight size={16} />
-        </a>
+        <div className="vision-aside">
+          <p>
+            Starting from Nepal, we are building connections across technology,
+            education and travel. Practical services today. A platform for what
+            comes next.
+          </p>
+          <a className="inline-link" href="/about">
+            Our direction <ArrowUpRight size={16} />
+          </a>
+        </div>
       </div>
-      <div className="planet-horizon" aria-hidden="true" />
     </section>
   );
 }

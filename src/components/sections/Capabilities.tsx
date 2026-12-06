@@ -1,95 +1,61 @@
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 const capabilities = [
   {
-    name: "Software & Engineering",
-    art: "software-engineering",
+    name: "Software & platforms",
     description:
-      "Thoughtful websites, applications and business systems, engineered around real needs.",
+      "Websites, mobile apps, CRM systems and dashboards built around your operations.",
+    team: "Neto Tech",
     link: "https://netotech.net/",
-    tag: "BUILD",
-    color: "#398EFF",
   },
   {
-    name: "AI & Automation",
-    art: "artificial-intelligence",
+    name: "AI & automation",
     description:
-      "Connect your workflows. Make more room for the work that matters.",
+      "Connect inquiries, workflows and internal tools to reduce repetitive work.",
+    team: "Neto Tech",
     link: "https://netotech.net/",
-    tag: "SIMPLIFY",
-    color: "#398EFF",
   },
   {
-    name: "Digital Marketing & Growth",
-    art: "digital-growth",
+    name: "Brand & digital growth",
     description:
-      "Search, social and campaigns that bring your brand into focus.",
+      "Search, social and paid campaigns shaped around your audience and goals.",
+    team: "Neto Digital",
     link: "https://netodigital.co/",
-    tag: "GROW",
-    color: "#A58AFF",
   },
   {
-    name: "Creative Media & Production",
-    art: "creative-production",
+    name: "Film, content & production",
     description:
-      "Brand stories made tangible through video, podcasts and creative content.",
+      "Brand films, podcasts, interviews and creative content with a clear point of view.",
+    team: "Neto Digital",
     link: "https://netodigital.co/",
-    tag: "CREATE",
-    color: "#A58AFF",
-  },
-  {
-    name: "Mobile Products",
-    art: "mobile-products",
-    description: "Useful digital experiences, designed for a world that moves.",
-    link: "https://netogroup.ai/",
-    tag: "EXPERIENCE",
-    color: "#20D9AE",
-  },
-  {
-    name: "Connected Digital Services",
-    art: "connected-services",
-    description:
-      "Education, travel and opportunity, brought together in one ecosystem.",
-    link: "https://netogroup.ai/",
-    tag: "CONNECT",
-    color: "#20D9AE",
   },
 ];
 export function Capabilities() {
   return (
     <section className="section capabilities-section" id="capabilities">
-      <div className="container">
-        <SectionHeading label="04 / WHAT WE MAKE POSSIBLE">
-          From Ideas <span className="muted-heading">to Impact.</span>
+      <div className="container capabilities-layout">
+        <SectionHeading label="OUR CAPABILITIES">
+          Good thinking.
+          <br />
+          <span className="muted-heading">Put to work.</span>
         </SectionHeading>
-        <div className="bento-grid">
+        <div className="capability-rows">
           {capabilities.map((c, i) => (
             <a
-              className={`capability-card capability-${i}`}
-              href={c.link}
               key={c.name}
+              href={c.link}
               target="_blank"
               rel="noopener noreferrer"
+              className="capability-row"
               data-reveal
             >
-              <div className="card-top">
-                <span className="eyebrow" style={{ color: c.color }}>
-                  {c.tag} / 0{i + 1}
-                </span>
-                <ArrowUpRight size={18} />
-              </div>
-              <Image
-                src={`/images/capabilities/${c.art}.svg`}
-                width={400}
-                height={280}
-                alt=""
-                className="capability-art"
-              />
-              <div className="card-copy">
+              <span className="eyebrow">0{i + 1}</span>
+              <div>
                 <h3>{c.name}</h3>
                 <p>{c.description}</p>
+                <span className="capability-team">{c.team}</span>
               </div>
+              <ArrowUpRight size={21} />
             </a>
           ))}
         </div>

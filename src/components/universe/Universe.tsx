@@ -4,13 +4,20 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import type { VentureId } from "@/data/ventures";
+import overview from "../../../public/images/universe/universe-cinematic.webp";
+import technology from "../../../public/images/universe/technology-cinematic.webp";
+import digital from "../../../public/images/universe/digital-cinematic.webp";
+import platform from "../../../public/images/universe/platform-cinematic.webp";
+const posters = { technology, digital, platform };
 const Scene = dynamic(() => import("./UniverseScene"), { ssr: false });
 export function Universe({
   ecosystem = false,
   selected,
   onSelect,
+  progress = 1,
 }: {
   ecosystem?: boolean;
+  progress?: number;
   selected?: VentureId;
   onSelect?: (id: VentureId) => void;
 }) {
@@ -53,6 +60,7 @@ export function Universe({
       observer.disconnect();
     };
   }, [reduced, ecosystem]);
+  const poster = ecosystem && selected ? posters[selected] : overview;
   return (
     <div
       ref={root}
@@ -60,11 +68,18 @@ export function Universe({
     >
       <Image
         className="universe-fallback"
-        src="/images/universe/universe.svg"
-        alt="A luminous central world connected to blue technology, violet creativity and emerald connectivity planets by three elliptical orbits"
-        width={1200}
-        height={600}
-        priority={!ecosystem}
+        src={poster}
+        alt={
+          ecosystem && selected
+            ? `A detailed, naturally lit ${selected} world`
+            : "A rocky central world and three distinct planets connected by fine orbital paths"
+        }
+        sizes={
+          ecosystem
+            ? "(max-width: 600px) 100vw, 50vw"
+            : "(max-width: 800px) 100vw, 80vw"
+        }
+        loading={ecosystem ? "lazy" : "eager"}
         fetchPriority={!ecosystem ? "high" : "auto"}
       />
       {enabled && (
@@ -72,6 +87,7 @@ export function Universe({
           selected={selected}
           onSelect={onSelect}
           ecosystem={ecosystem}
+          progress={progress}
           reduced={!!reduced}
           onReady={() => setReady(true)}
           onFailure={() => {

@@ -268,6 +268,8 @@ for (const route of [
   "/products",
   "/work",
   "/contact",
+  "/privacy",
+  "/legal",
 ])
   test(`route ${route} is accessible and has one H1`, async ({ page }) => {
     const response = await page.goto(`${route}?visual=static`);
@@ -278,7 +280,7 @@ for (const route of [
       .analyze();
     expect(results.violations).toEqual([]);
   });
-test("SEO endpoints, social image, absent legal pages and not-found", async ({
+test("SEO endpoints, social image, legal pages and not-found", async ({
   request,
 }) => {
   for (const path of [
@@ -291,7 +293,8 @@ test("SEO endpoints, social image, absent legal pages and not-found", async ({
     expect(response.status()).toBe(200);
   }
   expect((await request.get("/nonexistent")).status()).toBe(404);
-  expect((await request.get("/privacy")).status()).toBe(404);
+  expect((await request.get("/privacy")).status()).toBe(200);
+  expect((await request.get("/legal")).status()).toBe(200);
 });
 test("venture URLs, verified Google Play link and no unverified content", async ({
   page,
@@ -353,11 +356,11 @@ test("primary narrative remains readable without JavaScript", async ({
   const page = await context.newPage();
   await page.goto("http://localhost:3000/");
   await expect(
-    page.getByRole("heading", { name: "Building What's Next." }),
+    page.getByRole("heading", { name: "Independent worlds. Shared ambition." }),
   ).toBeVisible();
   await expect(
     page.getByText(
-      "We bring technology, creativity and digital products together to solve meaningful challenges and create new opportunities.",
+      "A product needs more than code. A brand needs more than a campaign. And opportunity needs a way to reach people.",
     ),
   ).toBeVisible();
   await expect(page.locator(".hero .universe-fallback")).toBeVisible();

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Plus } from "lucide-react";
 import { Universe } from "@/components/universe/Universe";
@@ -7,6 +7,34 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ventures, type VentureId } from "@/data/ventures";
 export function Ecosystem() {
   const [index, setIndex] = useState(0);
+  const scene = useRef<HTMLDivElement>(null);
+  const [progress, setProgress] = useState(0);
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const top = scene.current?.getBoundingClientRect().top ?? 0;
+        setProgress(
+          Math.max(
+            0,
+            Math.min(
+              1,
+              (window.innerHeight * 0.85 - top) / (window.innerHeight * 0.5),
+            ),
+          ),
+        );
+      });
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
   const v = ventures[index];
   const reduced = useReducedMotion();
   useEffect(() => {
@@ -24,17 +52,17 @@ export function Ecosystem() {
     <section className="section ecosystem-section" id="ecosystem">
       <div className="container">
         <div className="section-top">
-          <SectionHeading label="02 / THE ECOSYSTEM">
-            Different Worlds.
+          <SectionHeading label="OUR UNIVERSE">
+            Three worlds.
             <br />
-            <span className="muted-heading">One Shared Vision.</span>
+            <span className="muted-heading">Find your connection.</span>
           </SectionHeading>
           <p className="section-aside">
-            Independent expertise.
+            A closer look at our businesses.
             <br />
-            Connected by possibility.
+            Choose a world to explore.
             <br />
-            <span className="eyebrow small">SELECT A WORLD TO EXPLORE ↙</span>
+            <span className="eyebrow small"></span>
           </p>
         </div>
         <div
@@ -73,7 +101,6 @@ export function Ecosystem() {
                 className="planet-dot"
                 style={{
                   background: venture.color,
-                  boxShadow: `0 0 15px ${venture.color}40`,
                 }}
               />
               <span>{venture.name}</span>
@@ -87,6 +114,7 @@ export function Ecosystem() {
         >
           <div
             className="ecosystem-scene"
+            ref={scene}
             onTouchStart={(e) => {
               e.currentTarget.dataset.touch = String(e.touches[0].clientX);
             }}
@@ -98,7 +126,12 @@ export function Ecosystem() {
                 setIndex((index + (distance > 0 ? 1 : 2)) % 3);
             }}
           >
-            <Universe ecosystem selected={v.id} onSelect={select} />
+            <Universe
+              ecosystem
+              selected={v.id}
+              onSelect={select}
+              progress={progress}
+            />
             <div className="scene-bottom">
               <span className="eyebrow">{v.material}</span>
               <div>
@@ -128,10 +161,13 @@ export function Ecosystem() {
               initial={{ opacity: 0, y: reduced ? 0 : 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: reduced ? 0 : 0.25 }}
+              transition={{
+                duration: reduced ? 0 : 0.45,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             >
               <p className="eyebrow venture-category">
-                PLANET {v.number} / {v.category}
+                {v.number} / {v.category}
               </p>
               <h3>{v.title}</h3>
               <p>{v.description}</p>

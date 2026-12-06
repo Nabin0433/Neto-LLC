@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { OwnedWork } from "./OwnedWork";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { projects, projectCategories } from "@/data/projects";
@@ -7,7 +8,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 export function Portfolio() {
   const [filter, setFilter] = useState<string>("All");
   const approved = projects.filter((p) => p.approved);
-  if (!approved.length) return null;
+  if (!approved.length) return <OwnedWork />;
   const visible = approved.filter(
     (p) => filter === "All" || p.category === filter,
   );

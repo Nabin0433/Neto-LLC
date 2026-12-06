@@ -1,0 +1,44 @@
+[
+  {
+    "url": "http://netollc.com/",
+    "status": 200,
+    "final": "https://netollc.com/",
+    "chain": [
+      "http://netollc.com/",
+      "https://netollc.com/"
+    ]
+  },
+  {
+    "url": "http://www.netollc.com/",
+    "status": 200,
+    "final": "https://www.netollc.com/",
+    "chain": [
+      "http://www.netollc.com/",
+      "https://www.netollc.com/"
+    ]
+  },
+  {
+    "url": "https://netollc.com/",
+    "status": 200,
+    "final": "https://netollc.com/",
+    "chain": [
+      "https://netollc.com/"
+    ]
+  },
+  {
+    "url": "https://www.netollc.com/",
+    "status": 200,
+    "final": "https://www.netollc.com/",
+    "chain": [
+      "https://www.netollc.com/"
+    ]
+  },
+  {
+    "url": "https://netogroup.ai/privacy-policy/",
+    "status": 200,
+    "final": "https://netogroup.ai/privacy-policy/",
+    "chain": [
+      "https://netogroup.ai/privacy-policy/"
+    ]
+  }
+]

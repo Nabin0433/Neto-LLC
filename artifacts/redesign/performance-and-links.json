@@ -1,0 +1,371 @@
+{
+  "measuredAt": "2026-12-06",
+  "environment": "Local production build, headless Chromium on this workstation; no mobile CPU/network throttling. Not field performance.",
+  "pages": [
+    {
+      "width": 390,
+      "height": 844,
+      "metrics": {
+        "lcp": 24,
+        "cls": 0,
+        "resources": [
+          {
+            "name": "/_next/static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2",
+            "bytes": 48732,
+            "type": "link"
+          },
+          {
+            "name": "/_next/static/media/73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2",
+            "bytes": 10316,
+            "type": "link"
+          },
+          {
+            "name": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Funiverse-cinematic.33kinhitfeag6.webp&w=640&q=75",
+            "bytes": 5452,
+            "type": "link"
+          },
+          {
+            "name": "/_next/static/media/237858b39a32779d-s.p.2cyn07wtgehh0.woff2",
+            "bytes": 22620,
+            "type": "link"
+          },
+          {
+            "name": "/_next/static/chunks/3z9xi-l5fuunr.css",
+            "bytes": 9610,
+            "type": "link"
+          },
+          {
+            "name": "/_next/static/chunks/0d5-zwjgwmyyy.js",
+            "bytes": 4041,
+            "type": "link"
+          },
+          {
+            "name": "/_next/static/chunks/103y82gsv5_4_.js",
+            "bytes": 7814,
+            "type": "script"
+          },
+          {
+            "name": "/_next/static/chunks/2xroc19hs7aqp.js",
+            "bytes": 46459,
+            "type": "script"
+          },
+          {
+            "name": "/_next/static/chunks/turbopack-27u243h3tbor7.js",
+            "bytes": 4911,
+            "type": "script"
+          },
+          {
+            "name": "/_next/static/chunks/3uloimoloe-vj.js",
+            "bytes": 7396,
+            "type": "script"
+          },
+          {
+            "name": "/_next/static/chunks/2xt6rio727tyv.js",
+            "bytes": 10983,
+            "type": "script"
+          },
+          {
+            "name": "/_next/static/chunks/3kd0gwfm-w7nu.js",
+            "bytes": 3814,
+            "type": "script"
+          },
+          {
+            "name": "/_next/static/chunks/3lub4zy8sj25l.js",
+            "bytes": 948,
+            "type": "script"
+          },
+          {
+            "name": "/_next/static/chunks/06u3fo34cc4ga.js",
+            "bytes": 72490,
+            "type": "script"
+          },
+          {
+            "name": "/_next/static/chunks/3p7l-51g2vm43.js",
+            "bytes": 649,
+            "type": "script"
+          },
+          {
+            "name": "/_next/static/chunks/1lv6vn5cuzn-5.js",
+            "bytes": 16283,
+            "type": "script"
+          },
+          {
+            "name": "/_next/static/chunks/33xf54b1h9kgl.js",
+            "bytes": 16339,
+            "type": "script"
+          },
+          {
+            "name": "/_next/static/chunks/3t-vt9ssgfpkk.js",
+            "bytes": 23097,
+            "type": "script"
+          },
+          {
+            "name": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Ftechnology-cinematic.2qc0os7_9uams.webp&w=640&q=75",
+            "bytes": 5244,
+            "type": "img"
+          },
+          {
+            "name": "/_next/image?url=%2Fimages%2Fproducts%2Fapp-study.webp&w=640&q=75",
+            "bytes": 32628,
+            "type": "img"
+          },
+          {
+            "name": "/?_rsc=5CB68i4pnAekjehf",
+            "bytes": 592,
+            "type": "fetch"
+          },
+          {
+            "name": "/?_rsc=8nTjltbQWvg6NcbE",
+            "bytes": 4244,
+            "type": "fetch"
+          }
+        ],
+        "canvases": [],
+        "heroHeight": 844
+      },
+      "frames": {
+        "medianMs": 16.700000000000045,
+        "p95Ms": 16.700000000000273,
+        "over50ms": 0,
+        "samples": 120
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "metrics": {
+        "lcp": 28,
+        "cls": 0,
+        "resources": [
+          {
+            "name": "/_next/static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2",
+            "bytes": 48732,
+            "type": "link"
+          },
+          {
+            "name": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Funiverse-cinematic.33kinhitfeag6.webp&w=1200&q=75",
+            "bytes": 13196,
+            "type": "link"
+          },
+          {
+            "name": "/_next/static/media/73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2",
+            "bytes": 10316,
+            "type": "link"
+          },
+          {
+            "name": "/_next/static/media/237858b39a32779d-s.p.2cyn07wtgehh0.woff2",
+            "bytes": 22620,
+            "type": "link"
+          },
+          {
+            "name": "/_next/static/chunks/3z9xi-l5fuunr.css",
+            "bytes": 9610,
+            "type": "link"
+          },
+          {
+            "name": "/_next/static/chunks/0d5-zwjgwmyyy.js",
+            "bytes": 4041,
+            "type": "link"
+          },
+          {
+            "name": "/_next/static/chunks/103y82gsv5_4_.js",
+            "bytes": 7814,
+            "type": "script"
+          },
+          {
+            "name": "/_next/static/chunks/2xroc19hs7aqp.js",
+            "bytes": 46459,
+            "type": "script"
+          },
+          {
+            "name": "/_next/static/chunks/06u3fo34cc4ga.js",
+            "bytes": 72490,
+            "type": "script"
+          },
+          {
+            "name": "/_next/static/chunks/turbopack-27u243h3tbor7.js",
+            "bytes": 4911,
+            "type": "script"
+          },
+          {
+            "name": "/_next/static/chunks/3uloimoloe-vj.js",
+            "bytes": 7396,
+            "type": "script"
+          },
+          {
+            "name": "/_next/static/chunks/3kd0gwfm-w7nu.js",
+            "bytes": 3814,
+            "type": "script"
+          },
+          {
+            "name": "/_next/static/chunks/2xt6rio727tyv.js",
+            "bytes": 10983,
+            "type": "script"
+          },
+          {
+            "name": "/_next/static/chunks/3lub4zy8sj25l.js",
+            "bytes": 948,
+            "type": "script"
+          },
+          {
+            "name": "/_next/static/chunks/3p7l-51g2vm43.js",
+            "bytes": 649,
+            "type": "script"
+          },
+          {
+            "name": "/_next/static/chunks/1lv6vn5cuzn-5.js",
+            "bytes": 16283,
+            "type": "script"
+          },
+          {
+            "name": "/_next/static/chunks/33xf54b1h9kgl.js",
+            "bytes": 16339,
+            "type": "script"
+          },
+          {
+            "name": "/_next/static/chunks/3t-vt9ssgfpkk.js",
+            "bytes": 23097,
+            "type": "script"
+          },
+          {
+            "name": "/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Ftechnology-cinematic.2qc0os7_9uams.webp&w=750&q=75",
+            "bytes": 6474,
+            "type": "img"
+          },
+          {
+            "name": "/_next/image?url=%2Fimages%2Fproducts%2Fapp-study.webp&w=640&q=75",
+            "bytes": 32628,
+            "type": "img"
+          },
+          {
+            "name": "/?_rsc=5CB68i4pnAekjehf",
+            "bytes": 592,
+            "type": "fetch"
+          },
+          {
+            "name": "/?_rsc=8nTjltbQWvg6NcbE",
+            "bytes": 4244,
+            "type": "fetch"
+          },
+          {
+            "name": "/_next/static/chunks/3y0-0b3a--qcf.js",
+            "bytes": 2479,
+            "type": "script"
+          },
+          {
+            "name": "/_next/static/chunks/1er90m8qjc1_c.js",
+            "bytes": 249673,
+            "type": "script"
+          },
+          {
+            "name": "/images/universe/core-color.webp",
+            "bytes": 54914,
+            "type": "img"
+          },
+          {
+            "name": "/images/universe/core-height.webp",
+            "bytes": 108778,
+            "type": "img"
+          },
+          {
+            "name": "/images/universe/technology-color.webp",
+            "bytes": 47078,
+            "type": "img"
+          },
+          {
+            "name": "/images/universe/technology-height.webp",
+            "bytes": 108140,
+            "type": "img"
+          },
+          {
+            "name": "/images/universe/digital-color.webp",
+            "bytes": 42260,
+            "type": "img"
+          },
+          {
+            "name": "/images/universe/digital-height.webp",
+            "bytes": 48304,
+            "type": "img"
+          },
+          {
+            "name": "/images/universe/platform-color.webp",
+            "bytes": 47404,
+            "type": "img"
+          },
+          {
+            "name": "/images/universe/platform-height.webp",
+            "bytes": 40886,
+            "type": "img"
+          }
+        ],
+        "canvases": [
+          {
+            "width": 950,
+            "height": 742,
+            "cssWidth": 950,
+            "cssHeight": 742
+          }
+        ],
+        "heroHeight": 900
+      },
+      "frames": {
+        "medianMs": 16.700000000000273,
+        "p95Ms": 33.40000000000009,
+        "over50ms": 0,
+        "samples": 120
+      },
+      "errors": [],
+      "warnings": [
+        "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+        "[.WebGL-0x10c00841400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x10c00841400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x10c00841400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x10c00841400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "url": "https://netotech.net/",
+      "status": 200,
+      "final": "https://netotech.net/"
+    },
+    {
+      "url": "https://netogroup.ai/",
+      "status": 200,
+      "final": "https://netogroup.ai/"
+    },
+    {
+      "url": "https://netogroup.ai/services/study-abroad/",
+      "status": 200,
+      "final": "https://netogroup.ai/services/study-abroad/"
+    },
+    {
+      "url": "https://netogroup.ai/services/travel-tour/",
+      "status": 200,
+      "final": "https://netogroup.ai/services/travel-tour/"
+    },
+    {
+      "url": "https://netogroup.ai/earnings-rewards/",
+      "status": 200,
+      "final": "https://netogroup.ai/earnings-rewards/"
+    },
+    {
+      "url": "https://netogroup.ai/about-us/",
+      "status": 200,
+      "final": "https://netogroup.ai/about-us/"
+    },
+    {
+      "url": "https://play.google.com/store/apps/details?id=com.netogroupnp.app",
+      "status": 200,
+      "final": "https://play.google.com/store/apps/details?id=com.netogroupnp.app"
+    },
+    {
+      "url": "https://netodigital.co/",
+      "status": 200,
+      "final": "https://netodigital.co/"
+    }
+  ]
+}

@@ -12,8 +12,9 @@ export function Footer() {
             <Brand />
           </Link>
           <p>
-            Technology. Creativity. Connection.
-            <br />A shared vision for what comes next.
+            Independent expertise. Shared ambition.
+            <br />
+            Technology, brands and global opportunities.
           </p>
         </div>
         <div>
@@ -27,7 +28,7 @@ export function Footer() {
           </nav>
         </div>
         <div>
-          <p className="eyebrow">OUR WORLDS</p>
+          <p className="eyebrow">OUR BUSINESSES</p>
           <nav aria-label="Our ventures">
             {ventures.map((v) => (
               <a
@@ -48,9 +49,10 @@ export function Footer() {
       </div>
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} Neto LLC. All rights reserved.</span>
-        <span className="footer-signature">
-          <span className="status-dot" /> BUILT WITH A SHARED VISION
-        </span>
+        <nav className="footer-legal" aria-label="Website information">
+          <Link href="/privacy">Privacy</Link>
+          <Link href="/legal">Website information</Link>
+        </nav>
       </div>
     </footer>
   );

@@ -1,0 +1,233 @@
+{
+  "viewports": [
+    {
+      "width": 390,
+      "height": 844,
+      "errors": [],
+      "failed": [],
+      "routes": [
+        {
+          "route": "about",
+          "status": 200,
+          "h1": "Complementary by design.",
+          "overflow": false,
+          "canonical": "https://netollc.com/about"
+        },
+        {
+          "route": "ecosystem",
+          "status": 200,
+          "h1": "Connected by possibility.",
+          "overflow": false,
+          "canonical": "https://netollc.com/ecosystem"
+        },
+        {
+          "route": "products",
+          "status": 200,
+          "h1": "Opportunity, connected.",
+          "overflow": false,
+          "canonical": "https://netollc.com/products"
+        },
+        {
+          "route": "work",
+          "status": 200,
+          "h1": "A look at what we’re building.",
+          "overflow": false,
+          "canonical": "https://netollc.com/work"
+        },
+        {
+          "route": "contact",
+          "status": 200,
+          "h1": "Start with a conversation.",
+          "overflow": false,
+          "canonical": "https://netollc.com/contact"
+        },
+        {
+          "route": "privacy",
+          "status": 200,
+          "h1": "The information you share.",
+          "overflow": false,
+          "canonical": "https://netollc.com/privacy"
+        },
+        {
+          "route": "legal",
+          "status": 200,
+          "h1": "A little clarity.",
+          "overflow": false,
+          "canonical": "https://netollc.com/legal"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "errors": [],
+      "failed": [],
+      "routes": [
+        {
+          "route": "about",
+          "status": 200,
+          "h1": "Complementary by design.",
+          "overflow": false,
+          "canonical": "https://netollc.com/about"
+        },
+        {
+          "route": "ecosystem",
+          "status": 200,
+          "h1": "Connected by possibility.",
+          "overflow": false,
+          "canonical": "https://netollc.com/ecosystem"
+        },
+        {
+          "route": "products",
+          "status": 200,
+          "h1": "Opportunity, connected.",
+          "overflow": false,
+          "canonical": "https://netollc.com/products"
+        },
+        {
+          "route": "work",
+          "status": 200,
+          "h1": "A look at what we’re building.",
+          "overflow": false,
+          "canonical": "https://netollc.com/work"
+        },
+        {
+          "route": "contact",
+          "status": 200,
+          "h1": "Start with a conversation.",
+          "overflow": false,
+          "canonical": "https://netollc.com/contact"
+        },
+        {
+          "route": "privacy",
+          "status": 200,
+          "h1": "The information you share.",
+          "overflow": false,
+          "canonical": "https://netollc.com/privacy"
+        },
+        {
+          "route": "legal",
+          "status": 200,
+          "h1": "A little clarity.",
+          "overflow": false,
+          "canonical": "https://netollc.com/legal"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "errors": [],
+      "failed": [],
+      "routes": [
+        {
+          "route": "about",
+          "status": 200,
+          "h1": "Complementary by design.",
+          "overflow": false,
+          "canonical": "https://netollc.com/about"
+        },
+        {
+          "route": "ecosystem",
+          "status": 200,
+          "h1": "Connected by possibility.",
+          "overflow": false,
+          "canonical": "https://netollc.com/ecosystem"
+        },
+        {
+          "route": "products",
+          "status": 200,
+          "h1": "Opportunity, connected.",
+          "overflow": false,
+          "canonical": "https://netollc.com/products"
+        },
+        {
+          "route": "work",
+          "status": 200,
+          "h1": "A look at what we’re building.",
+          "overflow": false,
+          "canonical": "https://netollc.com/work"
+        },
+        {
+          "route": "contact",
+          "status": 200,
+          "h1": "Start with a conversation.",
+          "overflow": false,
+          "canonical": "https://netollc.com/contact"
+        },
+        {
+          "route": "privacy",
+          "status": 200,
+          "h1": "The information you share.",
+          "overflow": false,
+          "canonical": "https://netollc.com/privacy"
+        },
+        {
+          "route": "legal",
+          "status": 200,
+          "h1": "A little clarity.",
+          "overflow": false,
+          "canonical": "https://netollc.com/legal"
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "errors": [],
+      "failed": [],
+      "routes": [
+        {
+          "route": "about",
+          "status": 200,
+          "h1": "Complementary by design.",
+          "overflow": false,
+          "canonical": "https://netollc.com/about"
+        },
+        {
+          "route": "ecosystem",
+          "status": 200,
+          "h1": "Connected by possibility.",
+          "overflow": false,
+          "canonical": "https://netollc.com/ecosystem"
+        },
+        {
+          "route": "products",
+          "status": 200,
+          "h1": "Opportunity, connected.",
+          "overflow": false,
+          "canonical": "https://netollc.com/products"
+        },
+        {
+          "route": "work",
+          "status": 200,
+          "h1": "A look at what we’re building.",
+          "overflow": false,
+          "canonical": "https://netollc.com/work"
+        },
+        {
+          "route": "contact",
+          "status": 200,
+          "h1": "Start with a conversation.",
+          "overflow": false,
+          "canonical": "https://netollc.com/contact"
+        },
+        {
+          "route": "privacy",
+          "status": 200,
+          "h1": "The information you share.",
+          "overflow": false,
+          "canonical": "https://netollc.com/privacy"
+        },
+        {
+          "route": "legal",
+          "status": 200,
+          "h1": "A little clarity.",
+          "overflow": false,
+          "canonical": "https://netollc.com/legal"
+        }
+      ]
+    }
+  ],
+  "webglErrors": []
+}

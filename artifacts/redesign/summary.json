@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-06",
+  "status": "Implemented and validated locally; not deployed",
+  "checks": {
+    "lint": "passed",
+    "production_build": "passed",
+    "typecheck": "passed as part of production build",
+    "format": "passed",
+    "playwright": "44 passed",
+    "screenshots": "68 final captures across four viewport sizes",
+    "accessibility": "Automated WCAG A/AA checks passed for all 8 pages at 390, 768, 1280 and 1920 widths. Automated checks are not a complete accessibility certification."
+  },
+  "before_findings": [
+    "Neon materials and orbit decoration made the planetary scene feel illustrative.",
+    "The camera selection barely approached the selected planet.",
+    "Small secondary typography and repeated centered heading compositions weakened hierarchy.",
+    "The product story repeated images and space decoration across an extended scroll.",
+    "The portfolio was hidden because no approved client projects were present.",
+    "The About page repeated homepage content.",
+    "Privacy and website information pages were absent.",
+    "Live www served independently from the canonical non-www origin."
+  ],
+  "implemented": [
+    "Neutral near-black/off-white palette, muted business accents, larger supporting text and editorial layouts.",
+    "Original deterministic planetary surface maps, physically based materials, directional lighting, subtle atmosphere and controlled approach camera.",
+    "High quality static renders from the same scene, bundled with content-hashed imports; mobile/reduced-motion/no-WebGL fallback.",
+    "Visible product imagery on initial rendering, authentic phone frames and native scroll feature transitions.",
+    "Owned product and venture website portfolio, preserving the approved client project publishing gate.",
+    "Distinct company story, operating principles and venture map on About.",
+    "Factual privacy and website information pages linked in footer, form and sitemap.",
+    "Canonical www redirect preserving paths/queries and matching social preview art.",
+    "Removed blocking intro, redundant SVG art, neon effects, card grid and repeated decorative labels."
+  ],
+  "verification_limits": [
+    "The redesign is local; live pages remain unchanged until deployment. The new www redirect passed a local Host-header test; recheck DNS/proxy and both hostnames after deployment.",
+    "Contact success/provider failure were tested with a mocked email transport. Production unavailable state was tested against the local API; no real email was sent. Existing Resend and Upstash settings still need valid production configuration.",
+    "No verified iOS URL or approved third-party client case studies were available. The Android listing and 7 other business/product URLs returned HTTP 200.",
+    "No approved parent registration details, corporate address, dedicated privacy contact or retention policy were available. Informational pages describe current code behavior and need company review before being treated as comprehensive legal policies.",
+    "Headless local frame/load samples do not establish performance on real low-powered devices or mobile networks.",
+    "Three/Fiber emits a THREE.Clock deprecation warning; Chromium emits ReadPixels GPU diagnostics. No JavaScript, hydration or shader errors were observed."
+  ],
+  "reproduce": [
+    "npm run lint",
+    "npm run build",
+    "npm run typecheck",
+    "npm run format:check",
+    "npm test",
+    "SITE_URL=http://localhost:3000 npm run start",
+    "node scripts/capture-redesign.mjs",
+    "node scripts/audit-redesign.mjs"
+  ],
+  "assets": [
+    "scripts/generate-planet-textures.mjs creates original terrain maps.",
+    "scripts/render-universe.mjs captures fallback art from a running local app. Rebuild after regenerating imported fallback assets.",
+    "public/images/products assets were preserved; public/images/work contains actual screenshots of the linked Neto business websites."
+  ],
+  "screenshot_notes": "Before = existing live deployment, with lazy product imagery loaded. After = local production build. Full-page overview captures place the fixed navbar at the top and freeze sticky product positioning so that the whole document is reviewable; section and WebGL viewport captures preserve the actual layout. Reduced motion/static fallback is used for deterministic responsive overviews; hero-webgl-1440 and world-* show real interactive rendering."
+}

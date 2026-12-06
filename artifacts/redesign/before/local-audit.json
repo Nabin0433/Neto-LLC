@@ -1,0 +1,39 @@
+[
+  {
+    "route": "about",
+    "headings": [
+      "Better, together.",
+      "One Vision.Infinite Possibilities.",
+      "The Future IsStill Being Written."
+    ]
+  },
+  {
+    "route": "ecosystem",
+    "headings": [
+      "Connected by possibility.",
+      "Different Worlds.One Shared Vision.",
+      "From Ideas to Impact."
+    ]
+  },
+  {
+    "route": "products",
+    "headings": [
+      "Opportunity, connected.",
+      "One App.A World of Opportunities."
+    ]
+  },
+  {
+    "route": "work",
+    "headings": [
+      "What could we build together?",
+      "A meaningful challenge.A shared starting point."
+    ]
+  },
+  {
+    "route": "contact",
+    "headings": [
+      "Start with a conversation.",
+      "Let's BuildWhat's Next.Together."
+    ]
+  }
+]

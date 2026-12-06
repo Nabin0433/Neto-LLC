@@ -113,7 +113,7 @@ export function Contact() {
     <section id="contact" className="section contact-section">
       <div className="container contact-grid">
         <div className="contact-copy" data-reveal>
-          <p className="eyebrow">07 / START A CONVERSATION</p>
+          <p className="eyebrow">START A CONVERSATION</p>
           <h2>
             Let&apos;s Build
             <br />
@@ -217,7 +217,7 @@ export function Contact() {
           <p className="form-note">
             We use the details you share to respond to your inquiry. Please
             don&apos;t include passwords, financial details or sensitive
-            documents.
+            documents. Read our <a href="/privacy">privacy notice</a>.
           </p>
           <button
             className="button button-primary submit-button"

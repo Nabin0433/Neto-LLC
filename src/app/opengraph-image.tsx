@@ -1,90 +1,75 @@
 import { ImageResponse } from "next/og";
-export const alt = "Neto LLC — One vision. Infinite possibilities.";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+export const alt = "Neto LLC — Independent worlds. Shared ambition.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export default function Image() {
+export default async function Image() {
+  const image = await readFile(
+    join(process.cwd(), "public/images/universe/social-universe.png"),
+  );
   return new ImageResponse(
     <div
       style={{
         display: "flex",
         width: "100%",
         height: "100%",
-        background: "#05060A",
-        color: "#F5F7FF",
+        background: "#090909",
+        color: "#eeede9",
+        padding: 70,
+        position: "relative",
         flexDirection: "column",
         justifyContent: "center",
-        padding: "80px",
-        position: "relative",
       }}
     >
-      <div
+      {/* ImageResponse renders this embedded source without an external request. */}
+      <img
+        src={`data:image/png;base64,${image.toString("base64")}`}
+        alt=""
+        width={820}
+        height={550}
         style={{
           position: "absolute",
-          right: 80,
-          top: 100,
-          width: 330,
-          height: 330,
-          border: "1px solid #8364ff",
-          borderRadius: "50%",
-          transform: "rotate(-25deg)",
+          right: -160,
+          top: 40,
+          objectFit: "contain",
+          opacity: 0.75,
+        }}
+      />
+      <div
+        style={{
           display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
+          fontSize: 23,
+          letterSpacing: 4,
+          color: "#b6b9ac",
+          marginBottom: 38,
         }}
       >
-        <div
-          style={{
-            width: 200,
-            height: 200,
-            borderRadius: "50%",
-            background:
-              "radial-gradient(circle at 30% 25%, #baa0ff, #352352 65%, #101323)",
-          }}
-        />
+        NETO LLC
       </div>
       <div
         style={{
           display: "flex",
-          fontSize: 24,
-          color: "#B8C0D9",
-          letterSpacing: 5,
+          flexDirection: "column",
+          fontSize: 76,
+          letterSpacing: -4,
+          lineHeight: 1.08,
         }}
       >
-        NETO LLC / THE UNIVERSE
+        <span>Independent worlds.</span>
+        <span style={{ color: "#a7ae99" }}>Shared ambition.</span>
       </div>
       <div
         style={{
           display: "flex",
-          fontSize: 84,
-          maxWidth: 700,
-          lineHeight: 1.1,
-          marginTop: 35,
-          letterSpacing: -5,
-        }}
-      >
-        Building What’s Next.
-      </div>
-      <div
-        style={{
-          display: "flex",
-          fontSize: 22,
-          color: "#B8C0D9",
-          marginTop: 30,
-        }}
-      >
-        One vision. Infinite possibilities.
-      </div>
-      <div
-        style={{
-          display: "flex",
-          fontSize: 16,
-          color: "#a58aff",
+          fontSize: 18,
+          color: "#b6b9ac",
           position: "absolute",
           bottom: 65,
-          left: 80,
+          left: 70,
         }}
       >
-        TECHNOLOGY · CREATIVITY · CONNECTION
+        TECHNOLOGY · BRANDS · GLOBAL OPPORTUNITIES
       </div>
     </div>,
     size,

@@ -3,7 +3,7 @@ export const ventures = [
     id: "technology",
     name: "Neto Tech",
     category: "TECHNOLOGY",
-    color: "#398EFF",
+    color: "#91b5d6",
     number: "01",
     title: "Engineering the Digital Future.",
     description:
@@ -17,13 +17,13 @@ export const ventures = [
     ],
     url: "https://netotech.net/",
     cta: "Explore Neto Tech",
-    material: "Titanium / circuitry",
+    material: "Rock & ice · Neto Tech",
   },
   {
     id: "digital",
     name: "Neto Digital",
     category: "DIGITAL MARKETING",
-    color: "#A58AFF",
+    color: "#c4a6be",
     number: "02",
     title: "Turning Creativity Into Growth.",
     description:
@@ -37,13 +37,13 @@ export const ventures = [
     ],
     url: "https://netodigital.co/",
     cta: "Explore Neto Digital",
-    material: "Violet / flowing energy",
+    material: "Banded atmosphere · Neto Digital",
   },
   {
     id: "platform",
     name: "Neto Group App",
     category: "MOBILE PLATFORM",
-    color: "#20D9AE",
+    color: "#9bbfb0",
     number: "03",
     title: "Your World. Connected.",
     description:
@@ -57,7 +57,7 @@ export const ventures = [
     ],
     url: "https://netogroup.ai/",
     cta: "Explore the Platform",
-    material: "Emerald / glass networks",
+    material: "Ocean & land · Neto Group",
   },
 ] as const;
 export type VentureId = (typeof ventures)[number]["id"];

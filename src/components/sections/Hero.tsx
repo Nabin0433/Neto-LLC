@@ -1,5 +1,5 @@
 "use client";
-import { ArrowDown, ArrowUpRight, MoveRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Universe } from "@/components/universe/Universe";
 import { ventures, type VentureId } from "@/data/ventures";
 export function Hero() {
@@ -13,58 +13,44 @@ export function Hero() {
   }
   return (
     <section id="home" className="hero">
-      <div className="hero-grain" aria-hidden="true" />
+      <div className="hero-universe">
+        <Universe onSelect={select} />
+      </div>
       <div className="container hero-copy">
         <p className="eyebrow hero-eyebrow">
-          <span className="status-dot" /> AN ECOSYSTEM OF INNOVATION
+          NETO LLC <span /> A CONNECTED COMPANY
         </p>
-        <h1>
-          Building What&apos;s <span>Next.</span>
+        <h1 data-reveal>
+          <span className="hero-line">Independent worlds.</span>
+          <span className="hero-line hero-line-muted">Shared ambition.</span>
         </h1>
         <p className="hero-description">
-          Connecting technology, creativity and digital experiences
-          <br className="desktop-break" /> to shape a more connected future.
+          We build technology, grow brands and connect people to global
+          opportunities. Three businesses. One Neto.
         </p>
         <div className="hero-actions">
           <a className="button button-primary" href="#ecosystem">
-            Explore Our Universe <ArrowUpRight size={17} />
+            Explore our universe <ArrowUpRight size={18} />
           </a>
-          <a className="button button-text" href="#about">
-            Discover Our Story <MoveRight size={17} />
+          <a className="button button-text" href="/work">
+            Discover our work <ArrowUpRight size={17} />
           </a>
-        </div>
-      </div>
-      <div className="hero-universe">
-        <Universe onSelect={select} />
-        <div className="universe-caption caption-left">
-          <span className="cross">+</span>
-          <span>
-            A SHARED VISION
-            <br />
-            <span className="muted">THREE CONNECTED WORLDS</span>
-          </span>
-        </div>
-        <div className="universe-caption caption-right">
-          <span className="coordinate-dot" /> LIMITLESS BY DESIGN
         </div>
       </div>
       <div className="container hero-bottom">
         <a href="#about" className="scroll-cue">
-          <span className="scroll-circle">
-            <ArrowDown size={15} />
-          </span>{" "}
-          SCROLL TO DISCOVER
+          <ArrowDown size={16} /> A CLOSER LOOK
         </a>
         <div className="hero-worlds">
           {ventures.map((v) => (
             <button key={v.id} onClick={() => select(v.id)}>
               <span style={{ background: v.color }} />
               {v.name}
-              <ArrowUpRight size={12} />
+              <ArrowUpRight size={13} />
             </button>
           ))}
         </div>
-        <span className="hero-edition">THE UNIVERSE / 001</span>
+        <span className="hero-edition">BUILT IN NEPAL. THINKING GLOBALLY.</span>
       </div>
     </section>
   );
