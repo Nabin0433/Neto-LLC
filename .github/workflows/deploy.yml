@@ -70,7 +70,7 @@ jobs:
           printf '%s\n' "$SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
           chmod 600 "$HOME/.ssh/netollc_deploy" "$HOME/.ssh/known_hosts"
           # Explicit allowlist: no .env, node_modules, reports or local build output.
-          tar -czf deploy.tar.gz src public scripts package.json package-lock.json \
+          tar -czf deploy.tar.gz src public scripts deploy package.json package-lock.json \
             next.config.ts tsconfig.json next-env.d.ts postcss.config.mjs \
             ecosystem.config.cjs .env.example
 

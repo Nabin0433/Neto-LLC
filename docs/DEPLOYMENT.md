@@ -89,3 +89,42 @@ The workflow has not been run on GitHub or your server from this workspace. This
 - Lint, TypeScript and formatting checks passed.
 - Four isolated deployment simulations passed: successful activation, failed build preserving the current release, failed health check restoring a previous release, and failed first deployment removing the unsuccessful activation. npm/PM2/network and Linux-specific commands were mocked on the macOS workspace; these simulations do not establish live SSH, Linux locking, PM2 or server health behavior.
 - The new GitHub runner/Node 22 workflow and real remote deployment remain unexecuted until the repository is pushed and the server/secrets are configured.
+
+## Nginx and Certbot commands (Ubuntu with snap)
+
+Both domain DNS records must resolve to this server. Any published AAAA records must point to a reachable IPv6 address on it. Allow inbound TCP 80/443 in your firewall/provider firewall; keep 3745 private. These commands assume no other active Nginx server blocks already claim the same names. Back up an existing site configuration before replacing it.
+
+Install Nginx if needed, and Certbot using its official snap method (skip the Certbot installation if you already manage it on this server; use that installation's executable below):
+
+```sh
+sudo apt update
+sudo apt install -y nginx snapd
+sudo snap install --classic certbot
+```
+
+After deploying the new source archive, install the HTTP starting configuration:
+
+```sh
+sudo cp "$HOME/netollc.com/current/deploy/nginx.conf.example" /etc/nginx/sites-available/netollc.com
+sudo ln -sfn /etc/nginx/sites-available/netollc.com /etc/nginx/sites-enabled/netollc.com
+sudo nginx -t && sudo systemctl reload nginx
+curl -f http://127.0.0.1:3745/
+```
+
+Obtain a certificate with an explicit lineage name so the HTTPS configuration paths match. Answer Certbot's email/terms prompts:
+
+```sh
+sudo /snap/bin/certbot certonly --nginx --cert-name netollc.com -d netollc.com -d www.netollc.com
+```
+
+Only after successful issuance, activate the HTTPS configuration. It redirects HTTP and www to the canonical `https://netollc.com` origin:
+
+```sh
+sudo cp "$HOME/netollc.com/current/deploy/nginx.ssl.conf.example" /etc/nginx/sites-available/netollc.com
+sudo nginx -t && sudo systemctl reload nginx
+sudo /snap/bin/certbot renew --dry-run
+curl -I https://netollc.com
+curl -I https://www.netollc.com
+```
+
+Snap schedules renewal automatically. If using another existing Certbot installation, retain and check its renewal timer/cron setup. Keep port 80 reachable for nginx-plugin renewal. Set `SITE_URL=https://netollc.com` in the shared production environment file and restart the PM2 application after changing that file. These commands/configs have not been executed or validated against your actual Nginx installation/certificates from this workspace.
